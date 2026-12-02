@@ -2,6 +2,8 @@ name: Install App
 on:
   push:
     branches: [main]
+permissions:
+  contents: read
 jobs:
   install:
     name: npm intall
