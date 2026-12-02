@@ -1,0 +1,12 @@
+name: List Files
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  files:
+    name: List Files
+    steps:
+      - uses: actions/checkout@v7
+      - run: ls -la
