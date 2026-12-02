@@ -24,6 +24,12 @@ jobs:
     needs: [lint, tests]
     runs-on: ubuntu-latest
     steps:
+      - run: echo "build"
+  alerte:
+    needs: build
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
       - run: echo "Alerte !"
   bilan:
     needs: [lint, tests, build]
