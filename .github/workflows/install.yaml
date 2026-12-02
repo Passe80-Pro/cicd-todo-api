@@ -1,0 +1,11 @@
+name: Install App
+on:
+  push:
+    branches: [main]
+jobs:
+  install:
+    name: npm intall
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm intall
