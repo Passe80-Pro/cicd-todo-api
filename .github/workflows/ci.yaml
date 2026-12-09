@@ -68,7 +68,7 @@ jobs:
     name: Échec du build
     runs-on: ubuntu-latest
     needs: build
-    if: needs.build.result == 'failure'
+    if: failure() && needs.build.result == 'failure'
     steps:
       - uses: Ilshidur/action-discord@master
         with:
