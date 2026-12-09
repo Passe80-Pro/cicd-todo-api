@@ -1,0 +1,14 @@
+name: Webhook Discord
+on:
+  push:
+    branches: [main]
+jobs:
+  discord:
+    name: Envoi message Discord
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.WEBHOOK }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Ilshidur/action-discord@master
+        with:
+          args: 'Coucou, nouveau push sur le repo ${{ github.repository }}'
