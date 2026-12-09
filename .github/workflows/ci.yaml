@@ -58,7 +58,7 @@ jobs:
     name: Réussite du build
     runs-on: ubuntu-latest
     needs: build
-    if: success()
+    if: needs.build.result == 'success'
     steps:
       - uses: Ilshidur/action-discord@master
         with:
@@ -67,7 +67,7 @@ jobs:
     name: Échec du build
     runs-on: ubuntu-latest
     needs: build
-    if: failure()
+    if: needs.build.result == 'failure'
     steps:
       - uses: Ilshidur/action-discord@master
         with:
