@@ -1,4 +1,6 @@
 name: CI
+env:
+  DISCORD_WEBHOOK: ${{ secrets.WEBHOOK }}
 on:
   push:
     branches: [main]
@@ -52,3 +54,21 @@ jobs:
           name: dist
           path: dist/
           retention-days: 14
+  buildSuccess:
+    name: Réussite du build
+    runs-on: ubuntu-latest
+    needs: build
+    if: success()
+    steps:
+      - uses: Ilshidur/action-discord@master
+        with:
+          args: "Le build s'est bien passé"
+  buildFailure:
+    name: Échec du build
+    runs-on: ubuntu-latest
+    needs: build
+    if: failure()
+    steps:
+      - uses: Ilshidur/action-discord@master
+        with:
+          args: "Le build a échoué"
