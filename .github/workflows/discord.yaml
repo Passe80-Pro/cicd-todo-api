@@ -11,4 +11,4 @@ jobs:
     steps:
       - uses: Ilshidur/action-discord@master
         with:
-          args: 'Coucou, nouveau push sur le repo ${{ github.repository }}'
+          args: 'Nathan : Coucou, nouveau push sur le repo ${{ github.repository }}'
